@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inspiring Society about Farming — Portal</title>
+  <meta name="description" content="Inspiring Society about Farming portal: guides, market prices, pest management, government schemes and login." />
+  <style>
+    :root{
+      --green:#2b8a3e;
+      --muted:#5b6460;
+      --bg:#f6fbf6;
+      --card:#ffffff;
+      --radius:12px;
+      --maxw:1100px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      line-height:1.5;
+    }
+
+    /* LOGIN PAGE */
+    #login-page{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+    .login-box{
+      width:350px;
+      background:var(--card);
+      padding:30px;
+      border-radius:var(--radius);
+      box-shadow:0 8px 20px rgba(0,0,0,0.1);
+      text-align:center;
+    }
+    .login-box input{
+      width:100%;
+      padding:12px;
+      margin:10px 0;
+      border:1px solid #ccc;
+      border-radius:10px;
+    }
+    .login-box button{
+      width:100%;
+      padding:12px;
+      background:var(--green);
+      border:none;
+      color:white;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:16px;
+      margin-top:10px;
+    }
+    .login-box button:hover{ opacity:0.9; }
+
+    /* MAIN PAGE HIDDEN INITIALLY */
+    #main-page{ display:none; }
+
+    /* HEADER */
+    header{
+      background:linear-gradient(90deg,var(--green), #16a34a 140%);
+      color:white;
+      padding:18px;
+      position:sticky;
+      top:0;
+      z-index:30;
+    }
+    .wrap{max-width:var(--maxw);margin:20px auto;padding:0 16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:48px;height:48px;border-radius:10px;background:rgba(255,255,255,0.12);
+      display:flex;align-items:center;justify-content:center;font-size:22px;    
+      
+    }
+    nav{margin-left:auto}
+    nav a{color:white;text-decoration:none;margin-left:16px;font-weight:600}
+    nav a:hover{text-decoration:underline;opacity:0.95}
+
+    .hero{
+      background:linear-gradient(180deg, rgba(11,83,34,0.06), rgba(255,255,255,0.6));
+      border-radius:12px;padding:28px;display:flex;gap:20px;align-items:center;margin:18px 0;
+      box-shadow:0 8px 30px rgba(5,10,7,0.04);
+      flex-wrap:wrap;
+    }
+    .hero .left{flex:1;min-width:260px}
+    .hero h1{margin:0;font-size:28px;color:var(--green)}
+    .hero p{margin:8px 0;color:var(--muted)}
+    .cta {display:inline-block;background:var(--green);color:white;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px}
+    .cta:hover{transform:translateY(-2px)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:14px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(10,12,10,0.04); cursor:pointer;}
+    .card h3{margin:0 0 8px 0;color:var(--green);}
+    .card p{margin:0;color:var(--muted);font-size:14px;}
+    .card a{display:inline-block;margin-top:12px;color:var(--green);text-decoration:none;font-weight:700;}
+    .card a:hover{text-decoration:underline;}
+
+    /* COLLAPSIBLE CONTENT */
+    .collapsible-content{
+      max-height:0;
+      overflow:hidden;
+      transition:max-height 0.4s ease;
+      margin-top:10px;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    footer{max-width:var(--maxw);margin:28px auto;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+    @media (max-width:700px){
+      header{padding:12px}
+      .hero h1{font-size:20px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="login-page">
+  <div class="login-box">
+    <div class="logo" style="font-size:45px;">🌱</div>
+    <h2 style="color:var(--green)">Farming Portal Login</h2>
+    <input id="uname" type="text" placeholder="Username" required>
+    <input id="pass" type="password" placeholder="Password" required>
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="main-page">
+
+  <header>
+    <div class="wrap" style="display:flex;align-items:center;">
+      <div class="brand" aria-hidden="true">
+        <div class="logo">🌱</div>
+        <div>
+          <div style="font-weight:700">Inspiring Society about Farming</div>
+          <div style="font-size:12px;opacity:0.9">Farmers • Resources • Markets</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">Soil</a>
+        <a href="#">Prices</a>
+        <a href="#">Schemes</a>
+        <a href="#">Pests</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="left">
+        <h1>Practical tools & guides for farmers</h1>
+        <p>Find concise guides, weekly market updates, pest management tips, government schemes and soil-health advice — all in one place.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="resources-title">
+      <h2 id="resources-title" style="color:var(--green);margin:6px 0 12px 0">Featured resources</h2>
+      <div class="grid">
+        <!-- SOIL HEALTH GUIDE -->
+        <article class="card" onclick="toggleCard('soil')">
+          <h3>Soil Health Guide</h3>
+          <p>Click to view important points.</p>
+          <div id="soil" class="collapsible-content">
+            <ul>
+              <li><strong>Know Your Soil Type:</strong> Test for texture, pH, organic matter.</li>
+              <li><strong>Maintain Soil Fertility:</strong> Compost, manure, green manures; avoid excessive chemicals.</li>
+              <li><strong>Crop Rotation:</strong> Rotate crops to prevent nutrient depletion and pests.</li>
+              <li><strong>Cover the Soil:</strong> Mulch, cover crops, crop residues to prevent erosion.</li>
+              <li><strong>Reduce Soil Disturbance:</strong> Minimize tilling to protect soil microbes.</li>
+              <li><strong>Encourage Soil Microbes:</strong> Feed bacteria, fungi, earthworms with organic matter.</li>
+              <li><strong>Monitor Soil Moisture:</strong> Avoid over-irrigation; use drip irrigation.</li>
+              <li><strong>pH Management:</strong> Test acidity; adjust with lime or sulfur.</li>
+              <li><strong>Prevent Compaction:</strong> Avoid heavy machinery on wet soil.</li>
+              <li><strong>Track Soil Health:</strong> Keep records of soil tests, crop performance, and amendments.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- PEST & DISEASE MANAGEMENT -->
+        <article class="card" onclick="toggleCard('pest')">
+          <h3>Pest & Disease Management</h3>
+          <p>Click to view practical tips.</p>
+          <div id="pest" class="collapsible-content">
+            <ul>
+              <li>Practice crop rotation to break pest cycles.</li>
+              <li>Use biological control measures (beneficial insects, nematodes).</li>
+              <li>Regular monitoring and early detection of diseases.</li>
+              <li>Proper spacing and pruning to improve air circulation.</li>
+              <li>Use organic pesticides as needed and avoid overuse of chemicals.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- WEEKLY MARKET PRICES -->
+        <article class="card" onclick="toggleCard('prices'); loadMarketPrices()">
+          <h3>Weekly Market Prices</h3>
+          <p>Click to view today’s market prices.</p>
+          <div id="prices" class="collapsible-content">
+            <ul id="market-list">
+              <!-- Dynamic prices will appear here -->
+            </ul>
+          </div>
+        </article>
+
+        <!-- GOVERNMENT SCHEMES -->
+        <article class="card" onclick="toggleCard('schemes')">
+          <h3>Government Schemes</h3>
+          <p>Click to view support programs.</p>
+          <div id="schemes" class="collapsible-content">
+            <ul>
+              <li>Subsidies for seeds, fertilizers, and farm equipment.</li>
+              <li>Crop insurance schemes to protect against natural calamities.</li>
+              <li>Low-interest credit facilities for small and marginal farmers.</li>
+              <li>Support for organic farming and sustainable practices.</li>
+              <li>Government training programs and workshops for skill development.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Inspiring Society about Farming • Built for farmers — local information, practical guidance.
+  </footer>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function login(){
+    const u = document.getElementById('uname').value;
+    const p = document.getElementById('pass').value;
+    if(u === "" || p === ""){
+      alert("Please enter username and password!");
+      return;
+    }
+    document.getElementById('login-page').style.display = "none";
+    document.getElementById('main-page').style.display = "block";
+  }
+
+  function toggleCard(id){
+    const el = document.getElementById(id);
+    if(el.style.maxHeight){
+      el.style.maxHeight = null;
+    } else {
+      el.style.maxHeight = el.scrollHeight + "px";
+    }
+  }
+
+  // Function to load sample market prices dynamically
+  function loadMarketPrices(){
+    const prices = {
+      "Tomato": randomPrice(20,35),
+      "Potato": randomPrice(15,25),
+      "Onion": randomPrice(25,40),
+      "Wheat": randomPrice(1800,2100),
+      "Rice": randomPrice(2000,2300)
+    };
+    const ul = document.getElementById('market-list');
+    ul.innerHTML = '';
+    for(const crop in prices){
+      const li = document.createElement('li');
+      li.textContent = `${crop}: ₹${prices[crop]} per quintal`;
+      ul.appendChild(li);
+    }
+  }
+
+  function randomPrice(min,max){
+    return Math.floor(Math.random()*(max-min+1))+min;
+  }
+</script>
+</body>
+</html>
